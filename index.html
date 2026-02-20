@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Only For Yuv ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#1a001a,#660033,#99004d,#33001a);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+position:relative;
+}
+
+/* Background animation */
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Background effects container */
+.effects{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
+}
+
+/* Sparkles */
+.sparkle{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:sparkleFloat linear infinite;
+}
+
+@keyframes sparkleFloat{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Flowers */
+.flower{
+position:absolute;
+font-size:26px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Screens */
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+opacity:0;
+transform:scale(1.05);
+transition:0.6s ease;
+z-index:2;
+}
+
+.screen.active{
+opacity:1;
+transform:scale(1);
+}
+
+/* BIG TEXT */
+h1{
+font-size:75px;
+margin-bottom:25px;
+text-shadow:0 0 25px #ff4da6;
+}
+
+p{
+font-size:36px;
+max-width:900px;
+line-height:1.6;
+margin-bottom:40px;
+}
+
+/* Button */
+button{
+padding:20px 60px;
+font-size:28px;
+border:none;
+border-radius:60px;
+background:#ff1a75;
+color:white;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 25px #ff4da6;
+}
+
+button:hover{
+background:#ff4da6;
+transform:scale(1.1);
+}
+
+/* Big Heart */
+.big-heart{
+font-size:220px;
+animation:beat 1s infinite;
+margin-bottom:20px;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="effects" id="effects"></div>
+
+<!-- Screen 1 -->
+<div class="screen active" id="s1">
+<h1>Only For Yuv ❤️</h1>
+<p>This little world is made just for you.</p>
+<button onclick="next(2)">Start</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="s2">
+<h1>Listen To Me</h1>
+<p>
+You are my comfort.<br>
+My happiness.<br>
+My safe place.
+</p>
+<button onclick="next(3)">Next</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="s3">
+<h1>No More Doubts</h1>
+<p>
+No competition.<br>
+No second option.<br>
+I choose you. Every day.
+</p>
+<button onclick="next(4)">Next</button>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="s4">
+<h1>One Question</h1>
+<p>Will you forgive me now? ❤️</p>
+<button onclick="next(5)">Yes, I Forgive You</button>
+</div>
+
+<!-- Screen 5 -->
+<div class="screen" id="s5">
+<div class="big-heart">❤️</div>
+<h1>I Love You Yuv</h1>
+<p>
+Thank you for staying.<br>
+Thank you for loving me.<br>
+You mean everything to me.
+</p>
+</div>
+
+<script>
+
+function next(num){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById("s"+num).classList.add("active");
+}
+
+/* Create sparkles + flowers inside effects layer */
+const effects = document.getElementById("effects");
+
+for(let i=0;i<40;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(Math.random()*4+4)+"s";
+effects.appendChild(s);
+}
+
+for(let i=0;i<20;i++){
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML="🌸";
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(Math.random()*5+5)+"s";
+effects.appendChild(f);
+}
+
+</script>
+
+</body>
+</html>
